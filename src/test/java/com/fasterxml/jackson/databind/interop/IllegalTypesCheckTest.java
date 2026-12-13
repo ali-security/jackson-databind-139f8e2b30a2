@@ -116,6 +116,12 @@ public class IllegalTypesCheckTest extends BaseMapTest
         _testIllegalType(ComboPooledDataSource.class); // [databind#1931]
     }
 
+    // [databind#3003]: embedded Xalan (docx4j)
+    public void testDocx4jXalanTypes3003() throws Exception
+    {
+        _testIllegalType(org.docx4j.org.apache.xalan.lib.sql.JNDIConnectionPool.class);
+    }
+
     private void _testIllegalType(Class<?> nasty) throws Exception {
         _testIllegalType(nasty.getName());
     }
